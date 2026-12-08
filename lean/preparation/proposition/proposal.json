@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "binary words of length $N$ with exactly $L$ zeros",
+      "id": "vertices-and-center",
+      "lean_fragment": "word.length = N ∧ word.count false = L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each generator contributes only its chosen directed move",
+      "id": "directed-generators",
+      "lean_fragment": "∃ i : ℕ, i + 5 ≤ x.length ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(L,N)=L\\left\\lfloor\\frac{t+1}{4}\\right\\rfloor+",
+      "id": "parameter-and-formula",
+      "lean_fragment": "L * ((N - L) / 4) + (if (N - L) % 4 = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same rotation convention and interpretation must work for every pair $(L,N)$.",
+      "id": "exact-distance-and-reading",
+      "lean_fragment": "IsLeast (chervovFiveDiameterBounds left L N) (chervovFiveFormula L N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6170de82e65c968fde1302a42f3080800b1186de",
+  "reading": {
+    "en": {
+      "contribution": "The question tests the printed formula both for the graph diameter and for the eccentricity of the distinguished central word. The fixed upper bound of four on inversion increase per move gives a counterexample to every reading at L=4 and N=13.",
+      "credit": "A. Chervov and coauthors posed Conjecture 15 in arXiv:2603.22195v1 (23 March 2026), Section 8.8, printed page 74. The complete formal refutation of its k=5 clause comes from the pinned TrureTuring theorem ShrunkenGrassmannianConjectureFifteenRefutation.result and Blueprint Theorem 1.7.",
+      "motivation": "The paper predicts a period-four formula for maximum directed distances in the Schreier graph of binary words under consecutive five-position rotations.",
+      "statement": "Does there exist a fixed rotation convention and a fixed interpretation of $D$ for which the printed period-four formula in the $k=5$ clause of Conjecture 15 holds for every pair of integers $L\\ge4$ and $N\\ge L+9$?\n\n$$\nD(L,N)=L\\left\\lfloor\\frac{t+1}{4}\\right\\rfloor+\n\\mathbf{1}_{(t+1)\\equiv0\\pmod 4},\n\\qquad t=N-(L+1).\n$$\n\nHere $D$ is either the maximum directed distance from the central word to a vertex or the maximum directed distance over all ordered pairs of vertices. The same rotation convention and interpretation must work for every pair $(L,N)$.",
+      "title": "CayleyPy-4 Conjecture 15 for directed consecutive 5-cycles"
+    },
+    "zh": {
+      "contribution": "题面核对原印公式能否描述有向直径，或描述指定中心词的离心率。在 L=4、N=13 时，每步至多增加四个逆序，这一上界给出同时覆盖两种旋转约定与两种距离口径的反例。",
+      "credit": "A. Chervov 等于 2026 年 3 月 23 日在 arXiv:2603.22195v1 的 §8.8（印刷第 74 页）提出猜想 15。k=5 条款的完整形式化否证见固定 TrureTuring 提交中的 ShrunkenGrassmannianConjectureFifteenRefutation.result 和 Blueprint 定理 1.7。",
+      "motivation": "论文用周期为 4 的公式预测二进制词陪集图上的最大有向距离，每一步在连续五个位置上按固定方向旋转。",
+      "statement": "是否存在一种固定的旋转约定和一种固定的 $D$ 的解释，使猜想 15 的 $k=5$ 条款中原印的周期 4 公式对所有整数 $L\\ge4$、$N\\ge L+9$ 成立？\n\n$$\nD(L,N)=L\\left\\lfloor\\frac{t+1}{4}\\right\\rfloor+\n\\mathbf{1}_{(t+1)\\equiv0\\pmod 4},\n\\qquad t=N-(L+1).\n$$\n\n这里的 $D$ 可以指从中心词出发到各顶点的最大有向距离，也可以指所有有序顶点对之间的最大有向距离。所选的旋转约定和距离口径须对所有 $(L,N)$ 一致。",
+      "title": "CayleyPy-4 猜想 15 的定向连续 5-循环条款"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-025123-C9C6-ChervovCayleyPy4Conjecture15DirectedFiveCycles",
+  "review_scope": {
+    "boundary_cases": "The minimum pair is L=4 and N=13, where t+1=9 and the printed formula gives 8. For L=4 and N=16, t+1=12 and the indicator contributes 1.",
+    "correspondence": {
+      "conclusion": "There is one rotation convention and one distance interpretation under which the printed formula is the least uniform move bound on the entire parameter range.",
+      "correspondence": "Both portal languages preserve the same graph, quantifier order, lower bounds, floor and residue term. The frozen Lean uses each convention consistently and encodes the two exact directed-distance statistics via IsLeast.",
+      "definitions": "Schreier cosets correspond to binary words with L zeros. The central word is 0^L 1^(N-L). A step rotates an in-bounds contiguous block of five positions by one place in the fixed direction. The two distance interpretations follow Definitions 2–4 in Section 10.1.",
+      "hypotheses": "L and N are integers with L≥4 and N≥L+9, equivalently the natural-number domain with those bounds. All windows have i+5≤N and all steps use the same rotation convention.",
+      "reviewer": "site-review-3QOX206FpBJW1TCDtlr-rPhIPlbhEdtrfBNFcDHtckk",
+      "scope": "The imported target corresponds to the k=5 clause as printed. The same graph with inverse-closed generators is Conjecture 16. The v1 paper presents the formula as a conjecture and TrureTuring supplies a later complete Lean refutation.",
+      "source_statement": "CayleyPy-4, arXiv:2603.22195v1, Section 8.8, Conjecture 15, printed page 74. Its k=5 clause predicts the given floor formula plus a mod-four indicator for all L≥4 and N≥L+9 in the graph with directed consecutive 5-cycles."
+    },
+    "dependencies": "The frozen target uses Mathlib only. Lean 4.35.0 with Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 independently compiled the target, adapter and eight modules from TrureTuring commit e06a13acafb2078b0f9de23b9d7aeb845b287ea0. The resulting wishpool_disproof uses only propext, Classical.choice and Quot.sound.",
+    "domains": "Binary words of length N with L zeros, with L≥4 and N≥L+9. Distance uses ordered pairs or the specified central source. One direction is chosen uniformly.",
+    "nonvacuity": "The center 0^4 1^9 and reversal 1^9 0^4 are both valid vertices. A one-place rotation of a five-position window moves a single letter past four others. Going from zero to 36 inversions therefore takes at least nine moves in each convention.",
+    "preparer": "site-publication-6170de82e65c968fde1302a42f3080800b1186de",
+    "reviewer": "site-review-3QOX206FpBJW1TCDtlr-rPhIPlbhEdtrfBNFcDHtckk",
+    "source_sha256": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c",
+    "target_digest": "ce8df76999f07525902407a6426a5fe3eca5802ba95a112de9a403c3138aeeb6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Chervov",
+      "F. Levkovich-Maslyuk",
+      "A. Smolensky",
+      "F. Khafizov",
+      "I. Kiselev",
+      "D. Melnikov",
+      "I. Koltsov",
+      "S. Kudashev",
+      "D. Shiltsov",
+      "M. Obozov",
+      "S. Krymskii",
+      "V. Kirova",
+      "E. V. Konstantinova",
+      "A. Soibelman",
+      "S. Galkin",
+      "L. Grunwald",
+      "A. Kotov",
+      "A. Alexandrov",
+      "S. Lytkin",
+      "D. Fedoriaka",
+      "A. Chevychelov",
+      "Z. Kogan",
+      "A. Natyrova",
+      "L. Cheldieva",
+      "O. Nikitina",
+      "S. Fironov",
+      "A. Vakhrushev",
+      "A. Lukyanenko",
+      "V. Ilin",
+      "D. Gorodkov",
+      "N. Bogachev",
+      "I. Gaiur",
+      "M. Zaitsev",
+      "F. Petrov",
+      "L. Petrov",
+      "T. Gaintseva",
+      "A. Gavrilova",
+      "M. N. Smirnov",
+      "N. Kalinin",
+      "A. Khan",
+      "K. Jung",
+      "H. Mousset",
+      "H. Isambert",
+      "O. Debeaupuis"
+    ],
+    "locator": "CayleyPy-4, arXiv:2603.22195v1, §8.8, Conjecture 15, k = 5 clause, printed p. 74.",
+    "path": "README.md",
+    "prior_credit": "Chervov and coauthors proposed the formula in v1. TrureTuring refuted the full printed k = 5 clause under both rotation conventions and both distance readings. Its result uses the inversion bound for the reversal at L = 4, N = 13.",
+    "revision": "6170de82e65c968fde1302a42f3080800b1186de",
+    "sha256": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c"
+  },
+  "source_digest": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c",
+  "sources": {
+    "README.md": {
+      "sha256": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Bool.Count\nimport Mathlib.Data.List.Rotate\nimport Mathlib.Order.Lattice.Nat\n\n/-- A vertex is a binary word of length N with exactly L zeros. -/\ndef chervovFiveVertex (L N : ℕ) (word : List Bool) : Prop :=\n  word.length = N ∧ word.count false = L\n\ndef chervovFiveCenter (L N : ℕ) : List Bool :=\n  List.replicate L false ++ List.replicate (N - L) true\n\n/-- Apply one cycle on an in-bounds window of five consecutive positions.\nThe same direction is used for every window. -/\ndef chervovFiveStep (left : Bool) (x y : List Bool) : Prop :=\n  ∃ i : ℕ, i + 5 ≤ x.length ∧\n    y = x.take i ++ ((x.drop i).take 5).rotate (if left then 1 else 4) ++ x.drop (i + 5)\n\n/-- Directed reachability in at most m moves. -/\ndef chervovFiveReach (left : Bool) : ℕ → List Bool → List Bool → Prop\n  | 0, x, y => y = x\n  | m + 1, x, y => chervovFiveReach left m x y ∨\n      ∃ z, chervovFiveReach left m x z ∧ chervovFiveStep left z y\n\ndef chervovFiveCenterBounds (left : Bool) (L N : ℕ) : Set ℕ :=\n  {m | ∀ y, chervovFiveVertex L N y → chervovFiveReach left m (chervovFiveCenter L N) y}\n\ndef chervovFiveDiameterBounds (left : Bool) (L N : ℕ) : Set ℕ :=\n  {m | ∀ x y, chervovFiveVertex L N x → chervovFiveVertex L N y → chervovFiveReach left m x y}\n\n/-- The printed expression, with N - L = t + 1. -/\ndef chervovFiveFormula (L N : ℕ) : ℕ :=\n  L * ((N - L) / 4) + (if (N - L) % 4 = 0 then 1 else 0)\n\n/-- The printed k = 5 clause for one fixed cycle convention and distance reading. -/\ndef wishpool_target_prop : Prop :=\n  ∃ left : Bool,\n    (∀ L N : ℕ, 4 ≤ L → L + 9 ≤ N →\n      IsLeast (chervovFiveCenterBounds left L N) (chervovFiveFormula L N)) ∨\n    (∀ L N : ℕ, 4 ≤ L → L + 9 ≤ N →\n      IsLeast (chervovFiveDiameterBounds left L N) (chervovFiveFormula L N))\n",
+    "state": "preparing",
+    "target_digest": "ce8df76999f07525902407a6426a5fe3eca5802ba95a112de9a403c3138aeeb6"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All words have length N and exactly L zeros, including at L=4 and N=13.",
+      "clause": "vertices-and-center",
+      "conclusion": "The binary-word model preserves each generator action on positions.",
+      "definitions": "A coset is determined by the positions occupied by the L zeros. False encodes zero. The basepoint is L false entries followed by N-L true entries.",
+      "dependencies": "List.length, List.count and List.replicate encode the word model directly.",
+      "hypotheses": "The same L and N parameterize the coset graph, its center and the proposed formula.",
+      "nonvacuity": "Both the center and its reversal have length 13 with four zeros and nine ones in the boundary case.",
+      "quantifiers": "The vertex predicate applies to every word at the chosen L and N.",
+      "scope_and_credit": "Section 8.8 of arXiv:2603.22195v1, printed p. 74, defines the coset graph and its central state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final window starts at N-5. No window wraps around.",
+      "clause": "directed-generators",
+      "conclusion": "Every edge is a step in the directed Schreier graph.",
+      "definitions": "List.rotate by 1 gives a one-place left rotation and by 4 a one-place right rotation on the five-entry block. Prefix and suffix are preserved.",
+      "dependencies": "The two concrete step predicates reduce to the corresponding fixed upstream StepDir predicates at k=5.",
+      "hypotheses": "The generator is a consecutive 5-cycle with no added inverse move.",
+      "nonvacuity": "At N=13 there are nine windows, each preserving word length and zero count.",
+      "quantifiers": "Each step chooses one in-bounds window. One Boolean controls direction for every window and every move.",
+      "scope_and_credit": "Sections 4.2.1 and 8.8 specify the consecutive cycles and the generators of Conjecture 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L=4,N=13 it is 8. At L=4,N=16 the divisible-by-four indicator gives 13.",
+      "clause": "parameter-and-formula",
+      "conclusion": "The printed expression is the asserted exact value.",
+      "definitions": "Since N ≥ L, natural subtraction gives t+1=N-L. Natural division by 4 gives the printed floor, and the modulo test implements the indicator.",
+      "dependencies": "Natural arithmetic computes both boundary checks by rfl in Lean.",
+      "hypotheses": "The period is four and the lower bounds L=4 and N=L+9 are inclusive.",
+      "nonvacuity": "The least parameter pair is a concrete instance of the universally quantified clause.",
+      "quantifiers": "Each chosen interpretation must satisfy the equality for every L,N with 4 ≤ L and L + 9 ≤ N.",
+      "scope_and_credit": "Conjecture 15, k=5 clause, p. 74 and HTML anchor ThmConj15.p4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a defining set of bounds is empty, it has no IsLeast witness. The adapter handles the upstream empty-set sInf value explicitly via positivity.",
+      "clause": "exact-distance-and-reading",
+      "conclusion": "The frozen proposition asks for the printed formula uniformly under one convention and one of the two readings.",
+      "definitions": "At-most-m reachability starts with equality at m=0 and adds a last step at successors. IsLeast supplies both membership and leastness of the uniform move bound.",
+      "dependencies": "Mathlib Nat.sInf_mem and Nat.sInf_le support the adapter equivalence. The pinned upstream result proves the full negation.",
+      "hypotheses": "The distance is shortest directed path length and the proposed bound is positive on the admitted parameter range.",
+      "nonvacuity": "The center and reversal are vertices at (4,13). They have inversion counts 0 and 36, and each rotation increases inversions by at most four. Both readings would require the reversal to be reachable from the center within the claimed eight moves.",
+      "quantifiers": "The existential fixed direction and choice of reading precede every L,N. The diameter branch quantifies all ordered vertex pairs and the eccentricity branch fixes the center as source.",
+      "scope_and_credit": "Section 10.1, Definitions 2–4, distinguish directed diameter and basepoint eccentricity. The two-reading formulation in the pinned TrureTuring dossier explicitly covers the diameter in the original clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f08a7871c1d73719b7be6dad4aa5486c103697343efe62b732f3612842d3c0ad",
+  "repository": "lean4human/L4H-20261208-025123-C9C6-ChervovCayleyPy4Conjecture15DirectedFiveCycles",
+  "reviewer_operation": "site-review-3QOX206FpBJW1TCDtlr-rPhIPlbhEdtrfBNFcDHtckk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently checked the v1 PDF, the HTML formula, the API readback in both languages and the frozen Git blobs named in the review context. Printed page 74 uses floor and a mod-four indicator, with L≥4 and N≥L+9. Section 4.2.1 supplies the single consecutive-cycle generator per window and Section 8.8 supplies the binary-word Schreier model. The frozen target covers the paper’s directed diameter and explicitly includes the central eccentricity reading. The complete fixed Lean refutation excludes every combination via the same pair of valid vertices at (4,13). The public catalog (107 entries) and admin catalog (148 entries) were paginated to completion, and the other CayleyPy-4 entries cover a full-group Cayley graph or inverse-closed coset graphs. The reviewed revision preserves the original conjecture classification and separately credits the pinned complete formal disproof.",
+  "source_digest": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c",
+  "target_id": "proposition"
+}
