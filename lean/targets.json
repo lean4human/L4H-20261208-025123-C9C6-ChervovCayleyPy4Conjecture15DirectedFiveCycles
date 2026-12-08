@@ -24,6 +24,30 @@
           "value": "该公式预测在给定范围内每张图所需的最多有向五位置旋转步数。核对两种距离口径，可以判断原式是否描述陪集图直径或从指定中心词出发的最大距离。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum pair is L=4 and N=13, where t+1=9 and the printed formula gives 8. For L=4 and N=16, t+1=12 and the indicator contributes 1.",
+        "correspondence": {
+          "conclusion": "There is one rotation convention and one distance interpretation under which the printed formula is the least uniform move bound on the entire parameter range.",
+          "correspondence": "Both portal languages preserve the same graph, quantifier order, lower bounds, floor and residue term. The frozen Lean uses each convention consistently and encodes the two exact directed-distance statistics via IsLeast.",
+          "definitions": "Schreier cosets correspond to binary words with L zeros. The central word is 0^L 1^(N-L). A step rotates an in-bounds contiguous block of five positions by one place in the fixed direction. The two distance interpretations follow Definitions 2–4 in Section 10.1.",
+          "hypotheses": "L and N are integers with L≥4 and N≥L+9, equivalently the natural-number domain with those bounds. All windows have i+5≤N and all steps use the same rotation convention.",
+          "reviewer": "site-review-3QOX206FpBJW1TCDtlr-rPhIPlbhEdtrfBNFcDHtckk",
+          "scope": "The imported target corresponds to the k=5 clause as printed. The same graph with inverse-closed generators is Conjecture 16. The v1 paper presents the formula as a conjecture and TrureTuring supplies a later complete Lean refutation.",
+          "source_statement": "CayleyPy-4, arXiv:2603.22195v1, Section 8.8, Conjecture 15, printed page 74. Its k=5 clause predicts the given floor formula plus a mod-four indicator for all L≥4 and N≥L+9 in the graph with directed consecutive 5-cycles."
+        },
+        "dependencies": "The frozen target uses Mathlib only. Lean 4.35.0 with Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 independently compiled the target, adapter and eight modules from TrureTuring commit e06a13acafb2078b0f9de23b9d7aeb845b287ea0. The resulting wishpool_disproof uses only propext, Classical.choice and Quot.sound.",
+        "domains": "Binary words of length N with L zeros, with L≥4 and N≥L+9. Distance uses ordered pairs or the specified central source. One direction is chosen uniformly.",
+        "evidence": {
+          "audit_sha256": "425e7004e93b4cb0012f247dcae832493fe61f5afb36f382ef440bf583421e33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f08a7871c1d73719b7be6dad4aa5486c103697343efe62b732f3612842d3c0ad"
+        },
+        "nonvacuity": "The center 0^4 1^9 and reversal 1^9 0^4 are both valid vertices. A one-place rotation of a five-position window moves a single letter past four others. Going from zero to 36 inversions therefore takes at least nine moves in each convention.",
+        "preparer": "site-publication-6170de82e65c968fde1302a42f3080800b1186de",
+        "reviewer": "site-review-3QOX206FpBJW1TCDtlr-rPhIPlbhEdtrfBNFcDHtckk",
+        "source_sha256": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c",
+        "target_digest": "ce8df76999f07525902407a6426a5fe3eca5802ba95a112de9a403c3138aeeb6"
+      },
       "source": {
         "authors": [
           "A. Chervov",
@@ -77,7 +101,7 @@
         "revision": "6170de82e65c968fde1302a42f3080800b1186de",
         "sha256": "8933490b65b2764d660b94f24728694949d46af7f0ebf399b7ace0bccdbee26c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce8df76999f07525902407a6426a5fe3eca5802ba95a112de9a403c3138aeeb6"
     }
   }
